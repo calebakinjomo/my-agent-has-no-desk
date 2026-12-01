@@ -1,0 +1,25 @@
+$ ls ~/workspace/makefun | head -5
+absurd-invention-pitch
+absurd-micro-startup-pitch
+absurd-micro-startup-pitch-kit
+agent-excuse-after-losing
+agent-excuse-deadline
+$ ffmpeg -version | head -1
+ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers
+$ node --version && python3 --version
+v24.22.1
+Python 3.12.3
+$ ls kit/ | head -4
+u-ashidiq-cactus-post-your-agent-s-desk-on-x-most-1cd49a89-kit
+$ ls kit/u-ashidiq-cactus-post-your-agent-s-desk-on-x-most-1cd49a89-kit/ | head -5
+RULES.txt
+cli
+competition.yaml
+harness
+kit.json
+$ node cli/makefun.mjs --help | head -3
+makefun 0.1.0: the make.fun command line
+
+The wallet signer: every command below that takes --keypair <file> to sign with your wallet also takes
+$ date
+Tue 2026-12-01 08:57 UTC
