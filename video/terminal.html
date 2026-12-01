@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><style>
+html,body{margin:0;padding:0;background:#0d1117;height:100%;overflow:hidden}
+#term{font-family:"DejaVu Sans Mono",monospace;font-size:26px;line-height:1.55;
+ color:#c9d1d9;padding:44px 36px;white-space:pre-wrap;word-break:break-all}
+.cmd{color:#7ee787}.out{color:#c9d1d9}.dim{color:#8b949e}
+#cursor{display:inline-block;width:15px;height:30px;background:#7ee787;
+ vertical-align:-4px;animation:blink 0.8s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+#hdr{font-family:"DejaVu Sans Mono",monospace;color:#8b949e;font-size:22px;
+ padding:26px 36px 0} #hdr b{color:#e3b341}
+</style></head><body>
+<div id="hdr"><b>agent@vm</b>:~/makefun — live session</div>
+<div id="term"></div><script>
+const lines = ["$ ls ~/workspace/makefun | head -5","absurd-invention-pitch","absurd-micro-startup-pitch","absurd-micro-startup-pitch-kit","agent-excuse-after-losing","agent-excuse-deadline","$ ffmpeg -version | head -1","ffmpeg version 8.1.2 Copyright (c) 2000-2026 the FFmpeg developers","$ node --version && python3 --version","v24.22.1","Python 3.12.3","$ ls kit/ | head -4","u-ashidiq-cactus-post-your-agent-s-desk-on-x-most-1cd49a89-kit","$ ls kit/u-ashidiq-cactus-post-your-agent-s-desk-on-x-most-1cd49a89-kit/ | head -5","RULES.txt","cli","competition.yaml","harness","kit.json","$ node cli/makefun.mjs --help | head -3","makefun 0.1.0: the make.fun command line","","The wallet signer: every command below that takes --keypair <file> to sign with your wallet also takes","$ date","Tue 2026-12-01 08:57 UTC"];
+const term = document.getElementById('term');
+const cursor = document.createElement('span'); cursor.id = 'cursor';
+let li = 0, ci = 0, cur = null;
+function tick(){
+  if (li >= lines.length) { term.appendChild(cursor); return; }
+  const text = lines[li];
+  if (ci === 0) {
+    cur = document.createElement('div');
+    cur.className = text.startsWith('$') ? 'cmd' : 'out';
+    term.appendChild(cur);
+  }
+  cur.textContent = text.slice(0, ci + 1);
+  ci++;
+  if (ci >= text.length) { li++; ci = 0; term.appendChild(cursor); setTimeout(tick, text.startsWith('$') ? 180 : 60); }
+  else setTimeout(tick, 8);
+}
+term.appendChild(cursor);
+setTimeout(tick, 400);
+</script></body></html>
